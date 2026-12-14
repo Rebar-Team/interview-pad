@@ -16,7 +16,8 @@ The live deployment: **https://interview.withrebar.ai** (AWS account 703,
 ## 1. Launch the EC2 instance
 
 Use **`scripts/launch-ec2.sh`** — it bakes in the hardened settings (IMDSv2
-required, encrypted gp3 root, public subnet) so they can't be forgotten:
+required, encrypted gp3 root, detailed monitoring, public subnet) so they can't
+be forgotten:
 
 ```bash
 ./scripts/launch-ec2.sh            # prints the new instance id
@@ -30,6 +31,8 @@ What it sets, and why it matters:
 - **Type:** `t3.small` (2 vCPU / 2 GB) handles 1:1 interviews; `t3.medium`
   builds faster.
 - **Disk:** 30 GB gp3, **encrypted**.
+- **Detailed monitoring:** enabled (`--monitoring Enabled=true`) for 1-minute
+  CloudWatch metrics.
 - **IMDSv2 required** (`HttpTokens=required`, hop limit 1) — this is a launch-time
   setting, so relaunching *without* the script reintroduces the "EC2 uses
   IMDSv1" finding. Always launch via the script (or pass the same

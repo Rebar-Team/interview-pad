@@ -4,6 +4,7 @@
 # settings so they can't be forgotten on a relaunch:
 #   - IMDSv2 required (HttpTokens=required) + hop limit 1   [prevents the IMDSv1 finding]
 #   - encrypted gp3 root volume
+#   - detailed CloudWatch monitoring enabled
 #   - a real public subnet (IGW-routed) so it's reachable
 #
 # Reuses the existing security group / key pair / subnet by default; override via
@@ -27,6 +28,7 @@ aws ec2 run-instances --region "$REGION" \
   --image-id "$AMI" --instance-type "$TYPE" \
   --key-name "$KEYPAIR" --security-group-ids "$SG" --subnet-id "$SUBNET" \
   --associate-public-ip-address \
+  --monitoring Enabled=true \
   --metadata-options "HttpTokens=required,HttpPutResponseHopLimit=1,HttpEndpoint=enabled" \
   --block-device-mappings "[{\"DeviceName\":\"/dev/sda1\",\"Ebs\":{\"VolumeSize\":${DISK_GB},\"VolumeType\":\"gp3\",\"Encrypted\":true}}]" \
   --tag-specifications 'ResourceType=instance,Tags=[{Key=Name,Value=interview-pad},{Key=Project,Value=interview-pad}]' \
